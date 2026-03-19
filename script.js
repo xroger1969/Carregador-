@@ -51,9 +51,10 @@ function calcular() {
   // Tempo em horas
   const tempoHoras = energiaNecessaria / potencia;
 
-  // Converter para horas e minutos
-  const horasInteiras = Math.floor(tempoHoras);
-  const minutos = Math.round((tempoHoras - horasInteiras) * 60);
+  // Converter para horas e minutos sem gerar casos como "1 h 60 min"
+  const minutosTotais = Math.round(tempoHoras * 60);
+  const horasInteiras = Math.floor(minutosTotais / 60);
+  const minutos = minutosTotais % 60;
 
   const tempoHorasArredondado = tempoHoras.toFixed(2);
 
